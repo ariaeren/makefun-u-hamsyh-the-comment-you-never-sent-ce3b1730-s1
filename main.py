@@ -6,7 +6,7 @@ the only artifact the house judge reads.
 
 import os
 
-LINE = "Your cache key is the URL, so the first user's dashboard is everyone's dashboard."
+LINE = "Your cache key is the URL, so 4,000 users share one dashboard and it's the first user's."
 
 # The house gate accepts 1 to 280 characters of text, not only white space.
 if not 1 <= len(LINE.strip()) <= 280:
