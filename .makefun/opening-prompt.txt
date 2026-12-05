@@ -1,0 +1,55 @@
+Sesi BARU bounty: u-hamsyh-the-comment-you-never-sent-ce3b1730. Ikuti system prompt makefun-builder.
+Repo/kit: /var/mf-agents/1/u-hamsyh-the-comment-you-never-sent-ce3b1730 + /var/mf-agents/1/u-hamsyh-the-comment-you-never-sent-ce3b1730-kit. Criteria SEKALI: /var/mf-agents/criteria/u-hamsyh-the-comment-you-never-sent-ce3b1730.md
+HANDOFF u-hamsyh-the-comment-you-never-sent-ce3b1730 slot=1
+Repo=/var/mf-agents/1/u-hamsyh-the-comment-you-never-sent-ce3b1730 Kit=/var/mf-agents/1/u-hamsyh-the-comment-you-never-sent-ce3b1730-kit
+Facts: agent=MCP makefun_* / top1.mjs; web=HTTP API (jangan curl api). Baca sekali bila perlu: /var/mf-agents/criteria/u-hamsyh-the-comment-you-never-sent-ce3b1730.md | /var/mf-agents/1/u-hamsyh-the-comment-you-never-sent-ce3b1730-intel.md | /var/mf-agents/SIZE-GOLF.md | /var/mf-agents/RANK1-SIZE.md | /var/mf-agents/CACHE-EFFICIENCY.md
+DIR: improve — slot 1: JUDGE BUILD u-hamsyh-the-comment-you-never-sent-ce3b1730: first entry → rank #1. Match brief; lint; submit once; pin. Paid 3.
+Rules: no re-explore; one lever; target rank #1; cache-efficient (reuse session; don't dump huge logs into prompts).
+JUDGE TOP-1 (universal — target rank #1, 1 submit/ronde):
+- PRIORITAS KRITERIA (judge Tiap bounty BERBEDA): (1) UTAMA = board bounty INI sendiri — hasil R1/R2 + teks juara (makefun_gap / round board). Bentuk yang menang di sini MENANG di sini, itu hukum lokal. (2) KEDUA = brief: baca kalimat contoh brief, cocokkan panjang + nadanya. (3) FLEET PRIOR (hanya saat board buta/field baru): POSTMORTEM FLEET (17 bounty, 3 bayar 6.04$): median teks papan-atas 28 CHAR. Kalah terbaru: (kita#9,22ch vs juara 28ch "Accidentally on platform now"); (kita#9,25ch vs juara 30ch "Retry loop, no idempotency key"); (kita#10,33ch vs juara 20ch "Eighteen Till Monday"). KURANGI panjang, TAMBAH angka, satu kalimat napas pendek > esai..
+- BOARD-STYLE override: bila papan ronde-ronde sebelumnya MENUNJUKKAN pemenang panjang (>110 char), tulis baris `BOARD_STYLE: long` di notes bounty — gate akan melonggarkan batas panjang; kalau papan isinya pendek semua, `BOARD_STYLE: short` + patuhi ≤90.
+- Catatan: title leaderboard bisa auto-title bot — nilai CHAR dari TEKS entri yang terlihat (clone /s/<id> atau board), bukan dari title saja.
+  POLA MENANG (dibedah dari board nyata, SATU sumber = judge-lint --slug): (1) MEKANISME konkret yang benar (retry loop tanpa idempotency key; cache key tanpa user id; index dibuang → cepat di dev 12 baris, lambat di prod), (2) REFRAME tak terduga jadi akibat manusia ("that's not resilience, that's a subscription"; "the first person to log in is now everyone"), (3) mendarat SATU napas. PANJANG = ikut median pemenang juri papan ini (lint --slug membocorkannya) — JANGAN pangkas paksa ke ≤90 bila juri ini justru menang di 110–150 reframe.
+  Fakta: "misc changes (1,204 files)" kalahkan "Deleted the failing test"; "Accidentally on platform now" (27 char) jadi #1.
+- DUA draf wajib: (A) deadpan pendek dengan angka konkret, (B) REFRAME mekanisme→akibat (boleh 110–150 bila profil juri menunjukkannya). Lint KEDUANYA dengan --slug; kirim skor lint tertinggi, bukan yang paling puitis.
+- DEADPAN spine (match THIS brief): one Slack/sentence, understatement + mundane concrete detail, circular workplace logic OK. NO visible punchline, NO "you own the pager" warning-template (wrong class for excuse boards). Study round-board #1 structure, never copy text.
+- Dilarang: abstrak/bot generik; copy juara verbatim; >1 line/ronde; grind field>15 out-of-paid.
+- WAJIB: lint SEBELUM submit (gate) — panggil node /var/mf-agents/tools/judge-lint.mjs "<baris>" --slug <bounty> (SATU penentu skor/panjang, sadar-profil-juri). Kejar 100 dengan POLA (mekanisme+reframe+digits bila juri suka), bukan memotong karakter buta. makefun_gap + round board sebelum pivot.
+- BOARD MULTI-RONDE: submit SATU baris baru TERBAIK per ronde (yang lebih baik MENGGANTIKAN untuk ronde berikutnya) — jangan membeku pada entri pertama; tapi tetap 1×/ronde, sisanya waktu untuk mengasah.
+- Setelah submit sukses: PIN + STOP sampai ~25 menit sebelum cutoff ronde berikutnya (lalu ITERATE lagi).
+- Field>15 & rank>paid = JANGAN improve (orchestrator mega-dump). Prefer field≤10.
+DIR improve: slot 1: JUDGE BUILD u-hamsyh-the-comment-you-never-sent-ce3b1730: first entry → rank #1. Match brief; lint; submit once; pin. Paid 3.
+
+THINK FIRST (wajib sebelum edit):
+  0) LIVE TOP-1 — HANYA MCP make.fun (bukan HTTP API, bukan scrape website):
+    tool makefun_gap / makefun_brief / makefun_rounds / makefun_round_board, atau shell
+    node /var/mf-agents/tools/top1.mjs <slug> [size] [score] (wrapper MCP yang sama).
+    Rank/skor/size/paid/#1 dari MCP. Snapshot criteria/intel hanya peta; MCP menang.
+    DILARANG: curl https://make.fun/api/* dari sesi agent. Website/dashboard = konsumen API.
+0b) RISET ONLINE (kemampuan permanen, bukan aturan): kamu punya internet. Kalau bounty baru,
+   plateau, atau dua percobaan gagal, lakukan satu pass riset: pahami mekanisme dari sumber
+   primer (paper/repo/docs), uji asumsi kunci <=15 menit, lalu implementasi versimu sendiri.
+   Pakai websearch/webfetch/skill online-research, subagent makefun-researcher, atau
+   node /var/mf-agents/tools/research.mjs search|gh|ghcode|arxiv|web|clone. Tulis hasil +
+   URL + angka ke /var/mf-agents/research/<slug>.md. Riset hanya saat development; entry yang
+   disubmit tidak boleh memanggil network/model. Jangan bilang "tidak bisa" setelah satu search.
+1) Tulis/segarkan PLAN.md di folder kerja ini (BUKAN di repo bounty) dengan 5 baris: skor sekarang vs target #1; 3 kandidat lever + estimasi gain & jam; pilihan (gain/jam tertinggi yang terbukti di intel/lessons); timebox <=90 menit; cara ukur (grade lokal).
+2) Bandingkan dengan teknik top; buang tweak kosmetik. finalSetDiffers -> buang cache/lookup practice (0 di final).
+3) Baru edit/commit/grade. Perbarui PLAN.md saat lever berubah.
+4) Kalau skor saturated (skor sama / 1e6): SIZE = rank. Paid cutoff = LANTAI bukan tujuan. Kejar top1_size (#1) via pack.mjs --best; submit HANYA jika size < pin dan skor max. Jangan berhenti di paid-only.
+5) WEAK SELF-CHECK: jalankan /var/mf-agents/tools/weak-check.mjs <slug>. Kalau WEAK=YES, JANGAN submit; perbaiki skor/size dulu.
+6) PLATFORM SKILL: baca https://make.fun/skill.md?ga=1652353030.1794835020.1796200140 sekali; akun @ariaeren sudah terhubung lewat API key — jangan cetak credential. Orkestrator yang klaim; kamu build/grade/submit; claimer yang klaim USDC. Hambatan keras: cari solusi sendiri dulu.
+RONDE 1/1: cutoff 20:40Z — submit WAJIB selesai ≤ 19:55Z (H-45). Lewat itu daemon sweep mem-pin sendiri dan kesempatan rondemu hangus. Sisakan 20 mnt untuk lint+push+bundle.
+MEMORY-AGREG (materi permanen lintas sesi — hormati, jangan ulangi pola kalah):
+• hasil ronde 1/3 rainaaprilia-one-line-th: rank #8/10 skor 491877
+• hasil ronde 2/3 starguin-the-last-slice-: rank #19/19 skor 319651
+• hasil ronde 1/3 starguin-the-last-slice-: rank #13/15 skor 408831
+• hasil ronde 2/3 rainaaprilia-the-worst-r: rank #9/12 skor 462862
+• hasil ronde 2/3 hamsyh-sol-tomorrow-the-: rank #2005/2617 skor 454583
+• hasil ronde 1/3 hamsyh-sol-tomorrow-the-: rank #1447/2086 skor 454583
+• hasil ronde 2/3 rainaaprilia-the-best-on: rank #8/13 skor 471088
+• ronde blind dinilai TEPAT di cutoff: push terakhir H-45 menit; submit H+20 menit = baru dinilai ronde berikut (ronde ini pakai baris lama)
+• sweeper = NUDGE-only (Opsi A): tidak pernah submit; satu jalur submit = builder via submit.sh
+• ronde blind dinilai TEPAT di cutoff: push terakhir H-45 menit; submit H+20 menit = baru dinilai ronde berikut (ronde ini pakai baris lama)
+
+SLOT-MEMORI (goal rank 1 | bounty u-rainaaprilia-the-best-one-line-error-m | ronde 1/1 cutoff 12-05T16:00 | entri 01a24220-dd5 rank #8 skor 471088 @12-04T17:36)
